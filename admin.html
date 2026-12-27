@@ -13,12 +13,13 @@ const SUPABASE_URL="https://dgajpeytnrbagmlahote.supabase.co";
 const SUPABASE_KEY="sb_publishable_DZnmdysD3Tv1Cyo5E9UavA_--F58uSI";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentUser=null;\nlet currentImageUrl=null;
+let currentUser=null;
+let currentImageUrl=null;
 function message(id,text){$(id).textContent=text}
 function adminAllowed(user){return user?.app_metadata?.role==="admin"}
 async function showSession(){const {data:{session}}=await db.auth.getSession();if(session&&adminAllowed(session.user)){currentUser=session.user;$("login").hidden=true;$("dashboard").hidden=false;loadProducts()}else{$("login").hidden=false;$("dashboard").hidden=true;if(session)message("loginMsg","Conta sem permissão de administrador.")}
 }
-$("loginBtn").onclick=async()=>{message("loginMsg","Verificando acesso...");const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("loginMsg","Não foi possível entrar. Confira e-mail e senha.");return}if(!adminAllowed(data.user)){await db.auth.signOut();message("loginMsg","Esta conta ainda não tem permissão de administrador.");return}showSession()};
+$("loginBtn").onclick=async()=>{message("loginMsg","Verificando acesso...");try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("loginMsg","Erro no login: "+error.message);return}if(!adminAllowed(data.user)){await db.auth.signOut();message("loginMsg","A conta entrou, mas não tem permissão de administrador.");return}await showSession()}catch(err){message("loginMsg","Falha de conexão: "+(err.message||"tente novamente"))}};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;showSession()};
 function resetForm(){$("productForm").reset();$("productId").value="";currentImageUrl=null;$("formTitle").textContent="Adicionar produto";$("cancelEdit").hidden=true;message("formMsg","");message("imageStatus","") }
 $("cancelEdit").onclick=resetForm;
