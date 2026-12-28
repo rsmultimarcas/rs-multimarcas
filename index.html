@@ -80,9 +80,23 @@ img{display:block;max-width:100%}
   header nav .instagram-btn,header nav .cart-trigger{font-size:.74rem;padding:8px}
 }
 
+
+/* Contador separado do menu para nunca ser cortado no celular */
+@media(max-width:620px){
+  header .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px 0}
+  header .nav>nav{order:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;max-width:100%;min-width:0;gap:8px 12px;overflow:visible;white-space:normal;padding:4px 0}
+  header .nav>nav>a{font-size:.78rem;padding:6px 5px}
+  header .nav>nav .navadmin{display:none}
+  header .nav>nav .instagram-btn{font-size:.76rem;padding:8px 9px}
+  header .nav>nav .cart-trigger{font-size:.8rem;padding:8px 10px}
+  header .nav>.nav-visits{order:3;display:flex!important;visibility:visible!important;opacity:1!important;position:relative;flex:0 0 auto;justify-content:center;align-items:center;min-width:145px;margin:2px auto 4px;padding:9px 14px;font-size:.8rem;background:#151515;z-index:2}
+  .photo{aspect-ratio:4/5!important;background:#171717}
+  .photo img{object-fit:contain!important;padding:7px}
+}
+
 </style></head><body>
 <div class="top">Atendimento próximo • Produtos selecionados • Compra pelo WhatsApp </div>
-<header><div class="wrap nav"><a class="brand" href="#inicio"><span class="logo">RS</span><span>RS MULTIMARCAS<small>ESTILO & VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><span class="logo">RS</span><span>RS MULTIMARCAS<small>ESTILO & VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button></nav><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></div></header>
 <main><section class="hero" id="inicio"><div class="wrap"><div class="eyebrow">Bem-vindo à RS Multimarcas</div><h1>Encontre o que<br><span>combina com você.</span></h1><p>Uma seleção de produtos para o seu dia a dia, com atendimento atencioso, transparência e praticidade do primeiro contato à compra.</p><div class="actions"><a class="btn" href="#catalogo">Explorar catálogo ↗</a><a class="btn outline" href="https://wa.me/5531975622609" target="_blank" rel="noopener">Falar com a loja</a></div></div></section>
 <div class="benefits"><div class="wrap"><div class="benefit"><span class="symbol">✦</span><div><strong>Produtos selecionados</strong><small>Variedade para diferentes estilos</small></div></div><div class="benefit"><span class="symbol">◈</span><div><strong>Atendimento direto</strong><small>Tire dúvidas com nossa equipe</small></div></div><div class="benefit"><span class="symbol">⌁</span><div><strong>Compra prática</strong><small>Consulte e peça pelo WhatsApp</small></div></div></div></div>
 <section class="content" id="catalogo"><div class="wrap"><div class="head"><div><div class="eyebrow">Escolha seu próximo favorito</div><h2>Nosso catálogo</h2></div><p>Confira os produtos disponíveis e fale com nossa equipe para confirmar estoque e condições.</p></div><div class="tools"><input class="search" id="searchProducts" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"><div class="filters" id="filters"></div></div><div class="grid" id="products"><div class="empty">Carregando nosso catálogo...</div></div></div></section>
