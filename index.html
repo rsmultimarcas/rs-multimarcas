@@ -52,6 +52,34 @@ img{display:block;max-width:100%}
   .hero h1{font-size:2.25rem}
 }
 
+
+/* Cabeçalho mobile: manter carrinho e contador sempre visíveis */
+@media(max-width:620px){
+  header .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:12px 0}
+  header .brand{width:100%;justify-content:center;min-width:0}
+  header nav{
+    display:grid;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    grid-template-columns:repeat(2,minmax(0,max-content));
+    justify-content:center;
+    align-items:center;
+    gap:9px 12px;
+    padding:5px 0 8px;
+    overflow:visible;
+    white-space:normal;
+  }
+  header nav>a:not(.instagram-btn){font-size:.82rem;text-align:center;padding:5px 3px}
+  header nav .instagram-btn{justify-content:center;min-width:0;padding:9px 10px;font-size:.78rem}
+  header nav .cart-trigger{justify-self:stretch;min-width:0;padding:9px 10px;font-size:.82rem}
+  header nav .nav-visits{grid-column:1/-1;justify-self:center;display:inline-flex;visibility:visible;opacity:1;min-width:125px;justify-content:center;font-size:.76rem;padding:8px 12px}
+}
+@media(max-width:360px){
+  header nav{column-gap:8px}
+  header nav .instagram-btn,header nav .cart-trigger{font-size:.74rem;padding:8px}
+}
+
 </style></head><body>
 <div class="top">Atendimento próximo • Produtos selecionados • Compra pelo WhatsApp </div>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><span class="logo">RS</span><span>RS MULTIMARCAS<small>ESTILO & VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></nav></div></header>
