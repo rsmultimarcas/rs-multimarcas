@@ -118,7 +118,37 @@ img{display:block;max-width:100%}
   .photo img{width:100%;height:100%;object-fit:contain!important;padding:0!important}
 }
 
- .service-card{padding:0;overflow:hidden}.service-photo{display:block;width:100%;height:190px;object-fit:cover;object-position:center;background:#f2f0eb}.service-info{padding:20px}.service-info h3{margin-top:0}@media(max-width:620px){.service-photo{height:155px}.service-info{padding:13px}} .services{background:#101010;border-block:1px solid var(--line)}.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.service-card{padding:23px;background:var(--panel);border:1px solid #342c1e;min-width:0;transition:.2s}.service-card:hover{border-color:var(--gold);transform:translateY(-3px)}.service-card>span{color:var(--gold);font-size:1.7rem}.service-card h3{font:700 1.12rem "Playfair Display";color:var(--light);margin:12px 0 7px}.service-card p{color:var(--muted);font-size:.88rem;margin:0}.services-cta{margin-top:25px;padding:24px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.services-cta p{margin:0;color:var(--light);font-weight:600}@media(max-width:760px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-cta{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.services-grid{grid-template-columns:1fr}.service-card{padding:18px}}</style></head><body>
+ .service-card{padding:0;overflow:hidden}.service-photo{display:block;width:100%;height:190px;object-fit:cover;object-position:center;background:#f2f0eb}.service-info{padding:20px}.service-info h3{margin-top:0}@media(max-width:620px){.service-photo{height:155px}.service-info{padding:13px}} .services{background:#101010;border-block:1px solid var(--line)}.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.service-card{padding:23px;background:var(--panel);border:1px solid #342c1e;min-width:0;transition:.2s}.service-card:hover{border-color:var(--gold);transform:translateY(-3px)}.service-card>span{color:var(--gold);font-size:1.7rem}.service-card h3{font:700 1.12rem "Playfair Display";color:var(--light);margin:12px 0 7px}.service-card p{color:var(--muted);font-size:.88rem;margin:0}.services-cta{margin-top:25px;padding:24px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.services-cta p{margin:0;color:var(--light);font-weight:600}@media(max-width:760px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-cta{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.services-grid{grid-template-columns:1fr}.service-card{padding:18px}}
+/* Ajuste final das fotos do catálogo: centralizadas, sem cortes e com proporção uniforme */
+#catalogo .photo{
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1/1!important;
+  padding:10px!important;
+  overflow:hidden!important;
+  background:#f4f2ed!important;
+}
+#catalogo .photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:auto!important;
+  image-rendering:auto!important;
+}
+@media(max-width:620px){
+  #catalogo .photo{aspect-ratio:1/1!important;padding:8px!important}
+  #catalogo .photo img{object-fit:contain!important}
+}
+
+</style></head><body>
 <div class="top">Atendimento próximo • Produtos selecionados • Compra pelo WhatsApp </div>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><span class="logo">RS</span><span>RS MULTIMARCAS<small>ESTILO & VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#servicos">Serviços e Manutenções</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button></nav><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></div></header>
 <main><section class="hero" id="inicio"><div class="wrap"><div class="eyebrow">Bem-vindo à RS Multimarcas</div><h1>Encontre o que<br><span>combina com você.</span></h1><p>Uma seleção de produtos para o seu dia a dia, com atendimento atencioso, transparência e praticidade do primeiro contato à compra.</p><div class="actions"><a class="btn" href="#catalogo">Explorar catálogo ↗</a><a class="btn outline" href="https://wa.me/5531975622609" target="_blank" rel="noopener">Falar com a loja</a></div></div></section>
