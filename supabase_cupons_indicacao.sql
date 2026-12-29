@@ -63,9 +63,9 @@ as $$
       'code', c.code,
       'referrer_id', c.id,
       'discount_percent',
-      least(100, greatest(1, coalesce(
+      least(100, greatest(0, coalesce(
         nullif(reverse((regexp_match(reverse(upper(c.code)), '^[0-9]+'))[1]), '')::integer,
-        10
+        0
       )))
     )
   end
