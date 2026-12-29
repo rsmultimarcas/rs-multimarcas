@@ -16,7 +16,6 @@ create table if not exists public.referral_sales (
   created_at timestamptz not null default now()
 );
 
--- Verifica o papel de administrador sem exigir SELECT direto do usuário em profiles.
 create or replace function public.is_referral_admin()
 returns boolean
 language sql
@@ -25,10 +24,8 @@ security definer
 set search_path = public, pg_temp
 as $$
   select exists (
-    select 1
-    from public.profiles p
-    where p.id = auth.uid()
-      and p.role = 'admin'
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.role = 'admin'
   );
 $$;
 revoke all on function public.is_referral_admin() from public;
@@ -59,35 +56,18 @@ language sql
 security definer
 set search_path = public
 as $$
-  select case when c.id is null then jsonb_build_object('valid', false)
-    else jsonb_build_object('valid', true, 'code', c.code, 'referrer_id', c.id, 'discount_percent', least(100, greatest(1, coalesce(nullif((regexp_match(upper(c.code), '([0-9]+)
-  end
-  from (select 1) seed
-  left join public.referral_coupons c
-    on upper(c.code) = upper(trim(coupon_code)) and c.active = true
-  limit 1;
-$$;
-revoke all on function public.validate_referral_coupon(text) from public;
-grant execute on function public.validate_referral_coupon(text) to anon, authenticated;
-))[1], '')::integer, 10))
-  end
-  from (select 1) seed
-  left join public.referral_coupons c
-    on upper(c.code) = upper(trim(coupon_code)) and c.active = true
-  limit 1;
-$$;
-revoke all on function public.validate_referral_coupon(text) from public;
-grant execute on function public.validate_referral_coupon(text) to anon, authenticated;
-))[1], '')::integer, 10)))
-  end
-  from (select 1) seed
-  left join public.referral_coupons c
-    on upper(c.code) = upper(trim(coupon_code)) and c.active = true
-  limit 1;
-$$;
-revoke all on function public.validate_referral_coupon(text) from public;
-grant execute on function public.validate_referral_coupon(text) to anon, authenticated;
-))[1], '')::integer, 10))
+  select case
+    when c.id is null then jsonb_build_object('valid', false)
+    else jsonb_build_object(
+      'valid', true,
+      'code', c.code,
+      'referrer_id', c.id,
+      'discount_percent',
+      least(100, greatest(1, coalesce(
+        nullif(reverse((regexp_match(reverse(upper(c.code)), '^[0-9]+'))[1]), '')::integer,
+        10
+      )))
+    )
   end
   from (select 1) seed
   left join public.referral_coupons c
