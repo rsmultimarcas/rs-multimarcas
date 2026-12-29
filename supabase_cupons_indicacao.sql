@@ -60,7 +60,16 @@ security definer
 set search_path = public
 as $$
   select case when c.id is null then jsonb_build_object('valid', false)
-    else jsonb_build_object('valid', true, 'code', c.code, 'referrer_id', c.id, 'discount_percent', 10)
+    else jsonb_build_object('valid', true, 'code', c.code, 'referrer_id', c.id, 'discount_percent', coalesce(nullif((regexp_match(upper(c.code), '([0-9]+))
+  end
+  from (select 1) seed
+  left join public.referral_coupons c
+    on upper(c.code) = upper(trim(coupon_code)) and c.active = true
+  limit 1;
+$$;
+revoke all on function public.validate_referral_coupon(text) from public;
+grant execute on function public.validate_referral_coupon(text) to anon, authenticated;
+))[1], '')::integer, 10))
   end
   from (select 1) seed
   left join public.referral_coupons c
