@@ -15,21 +15,44 @@ create table if not exists public.referral_sales (
   notes text default '',
   created_at timestamptz not null default now()
 );
+
+-- Verifica o papel de administrador sem exigir SELECT direto do usuário em profiles.
+create or replace function public.is_referral_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select exists (
+    select 1
+    from public.profiles p
+    where p.id = auth.uid()
+      and p.role = 'admin'
+  );
+$$;
+revoke all on function public.is_referral_admin() from public;
+grant execute on function public.is_referral_admin() to authenticated;
+
 alter table public.referral_coupons enable row level security;
 alter table public.referral_sales enable row level security;
+
 drop policy if exists "Admins manage referral coupons" on public.referral_coupons;
 create policy "Admins manage referral coupons" on public.referral_coupons
 for all to authenticated
-using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
-with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+using (public.is_referral_admin())
+with check (public.is_referral_admin());
+
 drop policy if exists "Admins manage referral sales" on public.referral_sales;
 create policy "Admins manage referral sales" on public.referral_sales
 for all to authenticated
-using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
-with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+using (public.is_referral_admin())
+with check (public.is_referral_admin());
+
 grant select, insert, update, delete on public.referral_coupons to authenticated;
 grant select, insert, update, delete on public.referral_sales to authenticated;
 grant usage, select on sequence public.referral_sales_id_seq to authenticated;
+
 create or replace function public.validate_referral_coupon(coupon_code text)
 returns jsonb
 language sql
