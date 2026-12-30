@@ -76,3 +76,42 @@ as $$
 $$;
 revoke all on function public.validate_referral_coupon(text) from public;
 grant execute on function public.validate_referral_coupon(text) to anon, authenticated;
+
+
+-- Registra automaticamente um pedido com cupom ao finalizar o carrinho.
+create or replace function public.register_referral_sale(
+  coupon_code text,
+  buyer_name text,
+  sale_value numeric
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  selected_coupon public.referral_coupons%rowtype;
+  new_sale_id bigint;
+begin
+  if coalesce(trim(buyer_name), '') = '' then
+    return jsonb_build_object('registered', false, 'reason', 'buyer_name_required');
+  end if;
+  if sale_value is null or sale_value < 0 then
+    return jsonb_build_object('registered', false, 'reason', 'invalid_value');
+  end if;
+  select * into selected_coupon
+  from public.referral_coupons
+  where upper(code) = upper(trim(register_referral_sale.coupon_code))
+    and active = true
+  limit 1;
+  if selected_coupon.id is null then
+    return jsonb_build_object('registered', false, 'reason', 'invalid_coupon');
+  end if;
+  insert into public.referral_sales(coupon_id, customer_name, order_value, status, notes)
+  values (selected_coupon.id, left(trim(buyer_name), 100), round(sale_value, 2), 'pending', 'Pedido enviado para atendimento pelo WhatsApp')
+  returning id into new_sale_id;
+  return jsonb_build_object('registered', true, 'sale_id', new_sale_id);
+end;
+$$;
+revoke all on function public.register_referral_sale(text, text, numeric) from public;
+grant execute on function public.register_referral_sale(text, text, numeric) to anon, authenticated;
