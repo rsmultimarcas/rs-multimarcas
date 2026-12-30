@@ -212,6 +212,33 @@ img{display:block;max-width:100%}
   .qty button{font-size:.85rem}
   .qty .remove{font-size:.66rem;min-width:64px;height:32px;padding:0 7px}
 }
+
+/* Pagamento compacto: bandeiras em uma única fileira para liberar espaço no carrinho */
+.payment-box{margin-top:8px;padding:8px 9px;border-width:1px;border-radius:10px;box-shadow:none}
+.payment-inner{display:block}
+.payment-card-icon{display:none}
+.payment-content{width:100%}
+.payment-title{font-size:.68rem;margin:0 0 5px;line-height:1.2}
+.payment-logos{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px;width:100%}
+.payment-logo{flex:1 1 0;min-width:0;width:auto;max-width:56px;height:27px;padding:3px 4px;border-radius:4px}
+.payment-logo.elo-logo{gap:2px}
+.elo-mark{flex:0 0 13px;width:13px;height:13px}
+.elo-mark:after{inset:4px}
+.elo-word{font-size:.78rem}
+.payment-logo.hipercard{font-size:.48rem;letter-spacing:-.05em}
+.payment-extra{font-size:.62rem;margin:5px 0 0;line-height:1.2}
+.cart-total{padding-top:9px}
+.total-line{font-size:.94rem;margin-bottom:8px}
+.checkout{padding:10px}
+.cart-note{font-size:.68rem;line-height:1.3}
+@media(max-width:390px){
+  .payment-box{padding:7px 6px;margin-top:7px}
+  .payment-logos{gap:3px}
+  .payment-logo{height:24px;padding:2px 3px}
+  .payment-logo.hipercard{font-size:.43rem}
+  .payment-title{font-size:.64rem}
+  .payment-extra{font-size:.58rem}
+}
 </style></head><body>
 <div class="top">Atendimento próximo • Produtos selecionados • Compra pelo WhatsApp </div>
 <header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="RS Multimarcas — Estilo e Variedade"><span class="logo">RS</span><span class="brand-copy"><span class="brand-name">RS MULTIMARCAS</span><small>ESTILO &amp; VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#servicos">Serviços e Manutenções</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button></nav><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></div></header>
