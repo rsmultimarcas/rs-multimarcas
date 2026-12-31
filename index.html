@@ -273,6 +273,13 @@ img{display:block;max-width:100%}
   .payment-extra{font-size:.55rem}
 }
 
+
+/* Edição temporária de Ano Novo RS Multimarcas — 31/12/2026 a 02/01/2027 */
+.newyear-banner{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:11px 14px;background:radial-gradient(ellipse at 50% 0%,#8b682d55,transparent 70%),linear-gradient(100deg,#100d08,#21180d 50%,#100d08);border-bottom:1px solid #9d7b43;color:#f7e8c7;font-size:.82rem;letter-spacing:.055em}
+.newyear-banner strong{color:#f2cf87;letter-spacing:.12em}
+.newyear-banner .ny-spark{color:#e7c47c;display:inline-block;margin:0 7px;animation:nyTwinkle 2.2s ease-in-out infinite}
+@keyframes nyTwinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.newyear-banner .ny-spark{animation:none}}
 </style></head><body>
 <div class="top">Atendimento próximo • Produtos selecionados • Compra pelo WhatsApp </div>
 <header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="RS Multimarcas — Estilo e Variedade"><span class="logo">RS</span><span class="brand-copy"><span class="brand-name">RS MULTIMARCAS</span><small>ESTILO &amp; VARIEDADE</small></span></a><nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">A loja</a><a href="#servicos">Serviços e Manutenções</a><a href="#contato">Contato</a><a class="navadmin" href="./admin.html">Administração</a><a class="instagram-btn" href="https://www.instagram.com/rsmultimarcas2017/" target="_blank" rel="noopener" aria-label="Instagram RS Multimarcas">◎ Instagram</a><button class="cart-trigger" id="openCart" type="button">Carrinho <span class="cart-count" id="cartCount">0</span></button></nav><span class="nav-visits" aria-label="Visitas ao site">Visitas: <span class="counterapi" id="visitCount">Carregando...</span></span></div></header>
@@ -301,4 +308,19 @@ function render(){const term=search.value.trim().toLocaleLowerCase("pt-BR"),show
 function buildFilters(){filters.replaceChildren();["Todos",...new Set(products.map(p=>p.category||"Geral"))].forEach(c=>{const b=document.createElement("button");b.className="filter"+(c===category?" active":"");b.textContent=c;b.onclick=()=>{category=c;buildFilters();render()};filters.append(b)})}
 async function load(){try{const r=await fetch(URL+"/rest/v1/products?select=id,name,category,description,price,image_url&active=eq.true&order=created_at.desc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});if(!r.ok)throw Error("HTTP "+r.status);products=await r.json();buildFilters();render()}catch(e){grid.innerHTML='<div class="empty">Não foi possível carregar o catálogo agora. Tente novamente ou fale conosco pelo WhatsApp.</div>';console.error(e)}}
 document.getElementById("openCart").addEventListener("click",openCart);document.getElementById("closeCart").addEventListener("click",closeCart);document.getElementById("cartShade").addEventListener("click",closeCart);document.getElementById("checkout").addEventListener("click",finishOrder);document.getElementById("applyCoupon").addEventListener("click",applyCoupon);document.getElementById("couponCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoupon()}});if(appliedCoupon){document.getElementById("couponCode").value=appliedCoupon.code;applyCoupon()}search.addEventListener("input",render);document.getElementById("year").textContent=new Date().getFullYear();renderCart();countVisit();load();
+</script><script>
+/* A faixa especial aparece somente durante o Réveillon 2026/2027. */
+(function(){
+  const now=new Date();
+  const start=new Date(2026,11,31,0,0,0);
+  const end=new Date(2027,0,3,0,0,0);
+  if(now<start||now>=end)return;
+  const top=document.querySelector(".top");
+  if(!top||document.querySelector(".newyear-banner"))return;
+  const banner=document.createElement("div");
+  banner.className="newyear-banner";
+  banner.setAttribute("role","status");
+  banner.innerHTML='<span class="ny-spark" aria-hidden="true">✦</span><strong>FELIZ 2027!</strong><span class="ny-spark" aria-hidden="true">✦</span><br>Que o novo ano venha repleto de conquistas. A RS Multimarcas agradece sua confiança!';
+  top.insertAdjacentElement("afterend",banner);
+})();
 </script></body></html>
